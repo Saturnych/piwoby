@@ -1,6 +1,7 @@
 import { slug } from 'github-slugger';
 import { error } from '@sveltejs/kit';
 import { browser } from '$app/environment';
+import { render } from 'svelte/server';
 import { config, user } from '$lib/config';
 
 // we require some server-side APIs to parse all metadata
@@ -17,7 +18,7 @@ const getMetadata = (filepath, entry) => {
 	return {
 		...metadata,
 		author: !config.multiuser ? user.name : metadata?.author,
-		content: entry.default.render().html,
+		content: render(entry.default).html,
 		// generate the slug from the file path
 		type: slugs[1],
 		slug: slugs[2],
